@@ -90,3 +90,9 @@
 .cal-sketch-when { grid-row: span 2; color: var(--accent); font-weight: 700; font-size: 0.9rem; font-style: italic; }
 @media (max-width: 40rem) { .cal-sketch-list li { grid-template-columns: 1fr; } .cal-sketch-when { grid-row: auto; }
   .cal-sketch-list li > span:last-child { grid-column: auto; } }
+
+/* The home's bar stays one row; the kit folds its menu into More, as on the porch. */
+.cal-kit-top .cal-top-in { flex-wrap: nowrap; }
+.cal-kit-top .cal-brand { flex: none; }
+/* On a phone the brand takes its own row, so nothing is pushed off the screen. */
+@media (max-width: 40rem) { .cal-kit-top .cal-top-in { flex-wrap: wrap; } }
