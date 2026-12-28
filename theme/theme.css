@@ -96,3 +96,48 @@
 .cal-kit-top .cal-brand { flex: none; }
 /* On a phone the brand takes its own row, so nothing is pushed off the screen. */
 @media (max-width: 40rem) { .cal-kit-top .cal-top-in { flex-wrap: wrap; } }
+
+/* ------------------------------------------------------------------------------------------------------------------
+   The calendar's own look: threads and a print (Dec 28, 2026). A fine thread runs from each day to the next, as the
+   mycelium on this home's front page joins its cards, and where the list ends it leaves a spore print. More threads
+   stay in the page's margins, on wide screens only. Everything holds still. The colours, in all four of this home's
+   lights, are the arrival kit's (/arrival/org.css): --spore, --accent, --iris. Drawn new: thread.svg, threads.svg. */
+.cal-body { --thread: color-mix(in srgb, var(--spore, #a88bc9) 75%, var(--background)); }
+html body.cal-body { background: radial-gradient(60rem 30rem at 50% -12rem, color-mix(in srgb, var(--spore, #a88bc9) 20%, transparent), transparent 72%), var(--background); }
+
+:root[data-theme="paper"] body.cal-body { background: radial-gradient(60rem 30rem at 50% -12rem, color-mix(in srgb, var(--spore, #6a4c8c) 10%, transparent), transparent 72%), var(--background); }
+
+/* The name, with the sheen the front page gives it; plain ink in reading mode and with more contrast. On paper the two
+   palest colours of the sheen are too light to read, so there it goes from spore violet to bruise blue only. */
+.cal-body .cal h1 { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 400; }
+:root:not([data-reading="on"]):not([data-contrast="more"]) .cal-body:not(.cal-event-page) .cal h1 { background: var(--iris, linear-gradient(100deg, #a88bc9, #74bce0)); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+:root[data-theme="paper"]:not([data-reading="on"]):not([data-contrast="more"]) .cal-body:not(.cal-event-page) .cal h1 { background-image: linear-gradient(100deg, color-mix(in srgb, var(--spore, #6a4c8c) 82%, black), var(--accent-strong) 60%, color-mix(in srgb, var(--spore, #6a4c8c) 82%, black)); }
+
+/* The thread down the list, a small print at each day, and the large one at the end. */
+.cal-body .cal-list { position: relative; padding: 0 0 0 2.4rem; }
+.cal-body .cal-list::before { content: ""; position: absolute; left: 0.1rem; top: 0.5rem; bottom: 6.5rem; width: 28px; background: var(--thread); pointer-events: none;
+  -webkit-mask: url("thread.svg") 0 0 / 28px 240px repeat-y; mask: url("thread.svg") 0 0 / 28px 240px repeat-y; }
+.cal-body .cal-list::after { content: ""; display: block; width: 8.5rem; height: 8.5rem; margin: 1.5rem 0 0 -2.4rem; border-radius: 50%;
+  --gills: var(--spore, #a88bc9); background: radial-gradient(circle, var(--accent) 0 5%, transparent 5.8% 12%, var(--accent) 12.6% 13.6%, transparent 14.4%),
+    repeating-conic-gradient(var(--gills) 0deg 2deg, transparent 3deg 6deg);
+  -webkit-mask: radial-gradient(closest-side, #000 14%, transparent 16% 22%, #000 25% 82%, transparent 100%); mask: radial-gradient(closest-side, #000 14%, transparent 16% 22%, #000 25% 82%, transparent 100%); }
+.cal-body .cal-day { position: relative; border-bottom: 0; font-size: 1.2rem; font-weight: 400; padding-bottom: 0.1rem; }
+.cal-body .cal-list .cal-day::before { content: ""; position: absolute; left: -2.35rem; top: 50%; width: 1.4rem; height: 1.4rem; margin-top: -0.7rem; border-radius: 50%;
+  background: radial-gradient(circle, var(--accent) 0 22%, transparent 26%), repeating-conic-gradient(var(--spore, #a88bc9) 0deg 12deg, transparent 14deg 30deg), var(--surface); box-shadow: 0 0 0 3px var(--surface); }
+.cal-body .cal-item { border-radius: 18px; padding: 0.9rem 1.15rem; }
+.cal-body .cal-item .cal-time { color: var(--accent); }
+.cal-body .cal-title { font-weight: 400; font-size: 1.15rem; }
+.cal-body .cal h2 { font-weight: 400; font-size: 1.5rem; }
+.cal-body .cal-empty { color: var(--foreground); font-size: 1.1rem; }
+.cal-body .cal-board, .cal-body .cal-subscribe { border-radius: 22px; }
+
+/* The margins. */
+@media (min-width: 88rem) {
+  .cal-body .cal { position: relative; }
+  .cal-body .cal::before, .cal-body .cal::after { content: ""; position: absolute; top: 0; bottom: 0; width: 140px; left: -140px; opacity: 0.55; pointer-events: none; background: var(--thread);
+    -webkit-mask: url("threads.svg") 0 0 / 140px 960px repeat-y; mask: url("threads.svg") 0 0 / 140px 960px repeat-y; }
+  .cal-body .cal::after { left: auto; right: -140px; transform: scaleX(-1); }
+}
+:root[data-contrast="more"] .cal-body .cal::before, :root[data-contrast="more"] .cal-body .cal::after, :root[data-reading="on"] .cal-body .cal::before, :root[data-reading="on"] .cal-body .cal::after { display: none; }
+@media (max-width: 40rem) { .cal-body .cal-list { padding-left: 1.9rem; } .cal-body .cal-list::before { left: -0.2rem; } .cal-body .cal-list .cal-day::before { left: -1.95rem; } .cal-body .cal-list::after { margin-left: -1.9rem; } }
+@media print { .cal-body .cal h1 { background: none !important; color: #000 !important; } .cal-body .cal-list::before, .cal-body .cal-list::after { display: none; } }
